@@ -1,6 +1,6 @@
 // Game state
 let currentScreen = 1;
-let totalScreens = 7;
+let totalScreens = 8;
 let userAnswers = {};
 
 // Floating decorations background
@@ -29,7 +29,7 @@ function updateProgress() {
     const progress = ((currentScreen - 1) / (totalScreens - 1)) * 100;
     document.getElementById('progressFill').style.width = progress + '%';
     
-    if (currentScreen === 7) {
+    if (currentScreen === 8) {
         document.getElementById('progressText').textContent = 'Complete! 💖';
         document.getElementById('progressContainer').style.opacity = '0';
     } else if (currentScreen === 1) {
@@ -37,11 +37,12 @@ function updateProgress() {
     } else {
         document.getElementById('progressContainer').style.opacity = '1';
         let stepText = '';
-        if (currentScreen === 2) stepText = 'Question 1 of 4';
-        else if (currentScreen === 3) stepText = 'Question 2 of 4';
-        else if (currentScreen === 4) stepText = 'Question 3 of 4';
-        else if (currentScreen === 5) stepText = 'Question 4 of 4';
-        else if (currentScreen === 6) stepText = 'The Big Question! 💕';
+        if (currentScreen === 2) stepText = 'Question 1 of 5';
+        else if (currentScreen === 3) stepText = 'Question 2 of 5';
+        else if (currentScreen === 4) stepText = 'Question 3 of 5';
+        else if (currentScreen === 5) stepText = 'Question 4 of 5';
+        else if (currentScreen === 6) stepText = 'Question 5 of 5';
+        else if (currentScreen === 7) stepText = 'The Big Question! 💕';
         
         document.getElementById('progressText').textContent = stepText;
     }
@@ -61,7 +62,7 @@ function nextScreen(screenNum) {
     updateProgress();
     
     // Special actions for specific screens
-    if (screenNum === 6) {
+    if (screenNum === 7) {
         initFinalQuestion();
     }
 }
@@ -122,7 +123,7 @@ function initFinalQuestion() {
     document.addEventListener('mousemove', mouseMoveHandler);
     
     function moveNoButton() {
-        const container = document.getElementById('screen6');
+        const container = document.getElementById('screen7');
         const containerRect = container.getBoundingClientRect();
         
         const maxX = containerRect.width - btnNo.offsetWidth - 40;
@@ -179,7 +180,7 @@ function initFinalQuestion() {
     // "Yes" button click
     btnYes.addEventListener('click', () => {
         document.removeEventListener('mousemove', mouseMoveHandler);
-        nextScreen(7);
+        nextScreen(8);
         setTimeout(() => {
             launchConfetti();
         }, 100);
